@@ -112,13 +112,25 @@ tbody tr:hover{background:var(--croc-soft)}
 <a class="toc-link level-3" href="#что-теперь-неполно-или-устарело">Что теперь неполно или устарело</a>
 <a class="toc-link level-2" href="#главный-редакционный-diff">Главный редакционный diff</a>
 <a class="toc-link level-2" href="#таймлайн-успехи-провалы-и-повороты">Таймлайн: успехи, провалы и повороты</a>
+<a class="toc-link level-2" href="#археология-коммитов-менялись-не-фичи-а-владельцы-решений">Археология коммитов: менялись не фичи, а владельцы решений</a>
+<a class="toc-link level-3" href="#коммит-тест-и-продукт-говорят-о-разной-правде">Коммит, тест и продукт говорят о разной правде</a>
+<a class="toc-link level-2" href="#диалог-который-компилировался-в-архитектуру">Диалог, который компилировался в архитектуру</a>
+<a class="toc-link level-2" href="#пятнадцать-наблюдений-для-читателя">Пятнадцать наблюдений для читателя</a>
 <a class="toc-link level-2" href="#система-гейтов-оценок-и-личной-проверки">Система гейтов, оценок и личной проверки</a>
 <a class="toc-link level-3" href="#главный-принцип-нода-не-является-судьёй-самой-себе">Главный принцип: нода не является судьёй самой себе</a>
 <a class="toc-link level-3" href="#живой-gate-registry">Живой gate registry</a>
+<a class="toc-link level-3" href="#verdict-algebra-жёсткие-veto-не-усредняются">Verdict algebra: жёсткие veto не усредняются</a>
+<a class="toc-link level-3" href="#почему-critic-должен-быть-независимым">Почему critic должен быть независимым</a>
+<a class="toc-link level-3" href="#что-я-проверяю-сам">Что я проверяю сам</a>
+<a class="toc-link level-3" href="#цепочка-доказательств-одного-принятого-reel">Цепочка доказательств одного принятого reel</a>
+<a class="toc-link level-3" href="#что-уже-реально-а-что-ещё-является-target-contract">Что уже реально, а что ещё является target contract</a>
+<a class="toc-link level-2" href="#что-именно-было-автономным">Что именно было автономным</a>
+<a class="toc-link level-3" href="#рабочее-определение">Рабочее определение</a>
+<a class="toc-link level-3" href="#пять-доказательных-примеров">Пять доказательных примеров</a>
 <a class="toc-link level-2" href="#где-автономность-дала-сбой">Где автономность дала сбой</a>
 <a class="toc-link level-2" href="#измеримые-результаты">Измеримые результаты</a>
 <a class="toc-link level-3" href="#1-исходный-отрицательный-baseline">1. Исходный отрицательный baseline</a>
-<a class="toc-link level-3" href="#2-всевмед-неправильная-и-правильная-граница-модели">2. «ВсевМед»: неправильная и правильная граница модели</a>
+<a class="toc-link level-3" href="#2-всевмед-неправильная-и-правильная-граница-модели">2. &#171;ВсевМед&#187;: неправильная и правильная граница модели</a>
 <a class="toc-link level-3" href="#3-semantic-transition-против-ffmpeg">3. Semantic transition против FFmpeg</a>
 <a class="toc-link level-3" href="#4-что-находится-в-main">4. Что находится в main</a>
 <a class="toc-link level-2" href="#текущий-честный-статус">Текущий честный статус</a>
@@ -139,32 +151,102 @@ tbody tr:hover{background:var(--croc-soft)}
     <header class="hero">
       <div class="eyebrow">Dogfood analysis · 19 июля 2026</div>
       <h1>Аналитика к обновлению поста о LangGraph и агенте рилсов</h1>
-      <p>Доказательный diff: Codex-сессии, гейты, MP4, LangSmith, успехи, провалы и честная граница production.</p>
+      <p>Археология Codex-сессий и коммитов: как 0/5, ложные PASS и dogfood меняли архитектуру рилс-студии.</p>
     </header>
-    <article class="document"><p>Дата снимка: 2026-07-19<br>Режим работы: только исследование и редакционный diff, без изменения или публикации поста<br>Исследованная Codex-сессия: <code>019f669b-07e1-7983-9d56-232119836a7c</code><br>Состояние репозитория до добавления этого отчёта: <code>HEAD = origin/main = 75a916d1</code>, поверх него 81 незакоммиченное изменение от незавершённого следующего инкремента</p>
+    <article class="document"><p>Дата снимка: 2026-07-19<br />
+Режим работы: только исследование и редакционный diff, без изменения или публикации поста<br />
+Исследованная Codex-сессия: <code>019f669b-07e1-7983-9d56-232119836a7c</code><br />
+Состояние репозитория при углублённой проверке: <code>HEAD = origin/main = 75a916d1</code>, поверх него 125 незакоммиченных путей текущего P1-инкремента (<code>62 modified</code>, <code>63 untracked</code>)</p>
 <h2 id="короткий-вывод">Короткий вывод<a class="anchor" href="#короткий-вывод" aria-label="Ссылка на раздел">#</a></h2>
-<p>Старый пост <a href="https://blog.aipomogator.ru/p/1029e4c8-da9a-4c37-bf32-f1999745a0b1/" target="_blank" rel="noreferrer">«LangSmith и LangGraph на практике: агент, а не туториал»</a> не стал ложным, но уже описывает не самую интересную часть проекта. Он датирован 19 июля 2026 года, однако его продуктовый срез заканчивается на более ранней архитектуре: явный LangGraph-конвейер, шесть Python-подграфов, Remotion как рендерер, HITL, LangSmith и отдельный eval-граф.</p>
-<p>Цепочка dogfood-сессий, которую опубликованный текст ещё не отражает, сместила главный сюжет:</p>
-<ol><li>Агент технически собрал и открыл MP4, но человек отклонил все 5 проверенных кадров, нашёл ложные claims и отсутствие брендового финала.</li><li>Попытка исправить результат локально вскрыла, что проблема находится не в одном ролике, а в неверном распределении творческой ответственности.</li><li>Разговор на обычном языке постепенно был преобразован в продуктовые и архитектурные сущности: <code>VisualProgram</code>, визуально нейтральный Easy planner, creative studio, model routing, полиморфные executors, Typography V3, semantic transition direction, revision time travel и hash-bound acceptance.</li><li>Вокруг графа выросла система ответственного недоверия: 38 зарегистрированных gates, независимые critics, conjunctive hard vetoes, hash-bound evidence и обязательная личная проверка кадров, MP4 и реального player.</li><li>Появились реальные положительные доказательства: orchestrated POC «ВсевМед» и A/B semantic-transition против FFmpeg control.</li><li>При этом проект пока нельзя называть product-complete: опубликованный <code>main</code> всё ещё не содержит полностью подключённый Typography V3/recovery runtime, а текущая незавершённая реализация лежит в dirty worktree.</li></ol>
+<p>Старый пост <a href="https://blog.aipomogator.ru/p/1029e4c8-da9a-4c37-bf32-f1999745a0b1/" target="_blank" rel="noreferrer">«LangSmith и LangGraph на практике: агент, а не туториал»</a>
+не стал ложным, но уже описывает не самую интересную часть проекта. Он датирован
+19 июля 2026 года, однако его продуктовый срез заканчивается на более ранней
+архитектуре: явный LangGraph-конвейер, шесть Python-подграфов, Remotion как
+рендерер, HITL, LangSmith и отдельный eval-граф.</p>
+<p>Цепочка dogfood-сессий, которую опубликованный текст ещё не отражает, сместила
+главный сюжет:</p>
+<ol>
+<li>Агент технически собрал и открыл MP4, но человек отклонил все 5 проверенных
+кадров, нашёл ложные claims и отсутствие брендового финала.</li>
+<li>Попытка исправить результат локально вскрыла, что проблема находится не в
+одном ролике, а в неверном распределении творческой ответственности.</li>
+<li>Разговор на обычном языке постепенно был преобразован в продуктовые и
+архитектурные сущности: <code>VisualProgram</code>, визуально нейтральный Easy planner,
+creative studio, model routing, полиморфные executors, Typography V3,
+semantic transition direction, revision time travel и hash-bound acceptance.</li>
+<li>Вокруг графа выросла система ответственного недоверия: 38 зарегистрированных
+gates, независимые critics, conjunctive hard vetoes, hash-bound evidence и
+обязательная личная проверка кадров, MP4 и реального player.</li>
+<li>Появились реальные положительные доказательства: orchestrated POC «ВсевМед»
+и A/B semantic-transition против FFmpeg control.</li>
+<li>При этом проект пока нельзя называть product-complete: опубликованный
+<code>main</code> заканчивается на recovery contracts. В dirty worktree уже смонтирован
+no-spend P1-контур Typography V3, recovery, transition direction и lineage,
+но свежий provider-run, полный MP4, LangSmith feedback, selective revision и
+advancing player ещё не доказаны.</li>
+</ol>
 <p>Рекомендуемый новый тезис поста:</p>
-<blockquote>Не «я сделал агента на LangGraph», а «как жёсткий dogfood превратил рабочий, но безвкусный конвейер в проект AI-студии, а обычные замечания пользователя стали контрактами, подграфами, evaluator-ами и воспроизводимыми артефактами».</blockquote>
-<p>Это сильнее старого текста, потому что показывает не только устройство стека, но и развитие системы через реальные ошибки, стоимость, спор с агентом и проверяемые результаты.</p>
+<blockquote>
+<p>Не «я сделал агента на LangGraph», а «как жёсткий dogfood превратил рабочий,
+но безвкусный конвейер в проект AI-студии, а обычные замечания пользователя
+стали контрактами, подграфами, evaluator-ами и воспроизводимыми артефактами».</p>
+</blockquote>
+<p>Это сильнее старого текста, потому что показывает не только устройство стека,
+но и развитие системы через реальные ошибки, стоимость, спор с агентом и
+проверяемые результаты.</p>
 <h2 id="что-говорит-старый-пост">Что говорит старый пост<a class="anchor" href="#что-говорит-старый-пост" aria-label="Ссылка на раздел">#</a></h2>
 <h3 id="его-основной-предмет">Его основной предмет<a class="anchor" href="#его-основной-предмет" aria-label="Ссылка на раздел">#</a></h3>
 <p>Старый материал сфокусирован на инфраструктурных уроках:</p>
-<ul><li>TypeScript-оркестратор с 35 каналами состояния;</li><li>шесть Python-подграфов;</li><li>fan-out/fan-in и блокирующие quality gates;</li><li>PostgreSQL checkpoints;</li><li><code>interrupt</code> и <code>useStream</code> для участия человека без отдельного WebSocket;</li><li>отдельный LangGraph для eval;</li><li>LangSmith как быстрый observability/evaluation backend;</li><li>конфликт TS LangSmith tracing и OpenTelemetry;</li><li>идемпотентный feedback и машинно-зависимые baselines;</li><li>дедупликация eval, которая снизила один измеренный прогон с 24 до 12 TypeScript-компиляций, с <code>$0.056</code> до <code>$0.030</code> и с 358 до 133 секунд.</li></ul>
+<ul>
+<li>TypeScript-оркестратор с 35 каналами состояния;</li>
+<li>шесть Python-подграфов;</li>
+<li>fan-out/fan-in и блокирующие quality gates;</li>
+<li>PostgreSQL checkpoints;</li>
+<li><code>interrupt</code> и <code>useStream</code> для участия человека без отдельного WebSocket;</li>
+<li>отдельный LangGraph для eval;</li>
+<li>LangSmith как быстрый observability/evaluation backend;</li>
+<li>конфликт TS LangSmith tracing и OpenTelemetry;</li>
+<li>идемпотентный feedback и машинно-зависимые baselines;</li>
+<li>дедупликация eval, которая снизила один измеренный прогон с 24 до 12
+TypeScript-компиляций, с <code>$0.056</code> до <code>$0.030</code> и с 358 до 133 секунд.</li>
+</ul>
 <h3 id="что-в-нём-стоит-сохранить">Что в нём стоит сохранить<a class="anchor" href="#что-в-нём-стоит-сохранить" aria-label="Ссылка на раздел">#</a></h3>
-<ol><li>Явный граф лучше свободного tool-calling loop для дорогого производственного процесса с паузами и ветвлениями.</li><li>Вычислительный узел и <code>interrupt</code> нужно разделять, иначе resume повторяет дорогую работу.</li><li>Ошибка evaluator-а означает <code>UNCERTAIN</code>, а не <code>PASS</code>.</li><li>Идемпотентность feedback и корректную атрибуцию стоимости приходится проектировать, а не предполагать.</li><li>LangSmith полезен как быстрый единый слой трассировки и eval, но не является обязательным условием самого LangGraph.</li></ol>
+<ol>
+<li>Явный граф лучше свободного tool-calling loop для дорогого производственного
+процесса с паузами и ветвлениями.</li>
+<li>Вычислительный узел и <code>interrupt</code> нужно разделять, иначе resume повторяет
+дорогую работу.</li>
+<li>Ошибка evaluator-а означает <code>UNCERTAIN</code>, а не <code>PASS</code>.</li>
+<li>Идемпотентность feedback и корректную атрибуцию стоимости приходится
+проектировать, а не предполагать.</li>
+<li>LangSmith полезен как быстрый единый слой трассировки и eval, но не является
+обязательным условием самого LangGraph.</li>
+</ol>
 <h3 id="что-теперь-неполно-или-устарело">Что теперь неполно или устарело<a class="anchor" href="#что-теперь-неполно-или-устарело" aria-label="Ссылка на раздел">#</a></h3>
 <p>Старый пост почти не отвечает на вопросы, которые стали центральными:</p>
-<ul><li>кто обязан придумывать визуальную идею, если маркетолог даёт только задачу и материалы;</li><li>как отличить уникальный визуальный мир от выбора готового background preset;</li><li>как сохранить React/Remotion, но сделать LLM-media основным Easy executor;</li><li>как проектировать точную русскую типографику в вероятностном видеогенераторе;</li><li>как генерировать осмысленный переход, а не просто склеивать клипы;</li><li>как не считать воспроизводящийся MP4 принятым результатом;</li><li>как переиспользовать assets и перезапускать только затронутый suffix графа;</li><li>как ограничивать и объяснять платные provider attempts;</li><li>как агент переносит уроки dogfood в specs, skills, gates и следующие сессии.</li></ul>
+<ul>
+<li>кто обязан придумывать визуальную идею, если маркетолог даёт только задачу и
+материалы;</li>
+<li>как отличить уникальный визуальный мир от выбора готового background preset;</li>
+<li>как сохранить React/Remotion, но сделать LLM-media основным Easy executor;</li>
+<li>как проектировать точную русскую типографику в вероятностном видеогенераторе;</li>
+<li>как генерировать осмысленный переход, а не просто склеивать клипы;</li>
+<li>как не считать воспроизводящийся MP4 принятым результатом;</li>
+<li>как переиспользовать assets и перезапускать только затронутый suffix графа;</li>
+<li>как ограничивать и объяснять платные provider attempts;</li>
+<li>как агент переносит уроки dogfood в specs, skills, gates и следующие сессии.</li>
+</ul>
 <h2 id="главный-редакционный-diff">Главный редакционный diff<a class="anchor" href="#главный-редакционный-diff" aria-label="Ссылка на раздел">#</a></h2>
-<div class="table-wrap"><table><thead><tr>
+<div class="table-wrap"><table>
+<thead>
+<tr>
 <th>Тема</th>
 <th>В старом посте</th>
 <th>Что доказала новая история</th>
 <th>Что изменить в обновлении</th>
-</tr></thead><tbody>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td>Product story</td>
 <td>Агент делает 9:16 из темы или текста</td>
@@ -231,15 +313,21 @@ tbody tr:hover{background:var(--croc-soft)}
 <td>Codex сам исследовал runtime, делал SDK, запускал paid POC, смотрел MP4, создавал specs/skills/tests и блокировал собственный релиз</td>
 <td>Описать автономность как доказательную цепочку, а не как «сам всё придумал»</td>
 </tr>
-</tbody></table></div>
+</tbody>
+</table></div>
 <h2 id="таймлайн-успехи-провалы-и-повороты">Таймлайн: успехи, провалы и повороты<a class="anchor" href="#таймлайн-успехи-провалы-и-повороты" aria-label="Ссылка на раздел">#</a></h2>
-<p>Время Codex turn-ов ниже приведено по Москве. Git-коммиты имеют собственный timestamp <code>+03:00</code>.</p>
-<div class="table-wrap"><table><thead><tr>
+<p>Время Codex turn-ов ниже приведено по Москве. Git-коммиты имеют собственный
+timestamp <code>+03:00</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
 <th>Дата</th>
 <th>Событие</th>
 <th>Результат</th>
 <th>Доказательство</th>
-</tr></thead><tbody>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td>13 июля, 01:10</td>
 <td>Первый полный Easy dogfood</td>
@@ -319,25 +407,230 @@ tbody tr:hover{background:var(--croc-soft)}
 <td><code>ARCH-REVIEW-2026-07-19.md:10-14</code>, P1-1..P1-7</td>
 </tr>
 <tr>
-<td>19 июля, текущий снимок</td>
-<td>Следующий implementation increment прерван новым исследовательским запросом</td>
-<td><code>HEAD</code> и <code>origin/main</code> совпадают на <code>75a916d1</code>; 81 изменение не опубликовано и не считается завершённой фичей</td>
-<td>Live <code>git</code> snapshot</td>
+<td>19 июля, углублённый снимок</td>
+<td>No-spend P1 implementation продолжен в dirty worktree</td>
+<td><code>HEAD</code> и <code>origin/main</code> совпадают на <code>75a916d1</code>; 125 путей не опубликованы; production graph уже содержит V3 mounting, но свежий paid/live proof ещё не запускался</td>
+<td>Live <code>git</code> snapshot; <code>IMPLEMENTATION_PLAN.md:3-36</code></td>
 </tr>
-</tbody></table></div>
+</tbody>
+</table></div>
+<h2 id="археология-коммитов-менялись-не-фичи-а-владельцы-решений">Археология коммитов: менялись не фичи, а владельцы решений<a class="anchor" href="#археология-коммитов-менялись-не-фичи-а-владельцы-решений" aria-label="Ссылка на раздел">#</a></h2>
+<p>Поверхностный <code>git log</code> рассказывает историю добавления возможностей. Diff и
+сессии рассказывают более полезную историю: несколько раз система была хорошо
+реализована и хорошо протестирована, но давала право принимать решение не тому
+компоненту.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Commit</th>
+<th>Что видно по названию</th>
+<th>Что реально изменилось</th>
+<th>Скрытый урок</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>acfc1484</code></td>
+<td>Branded backgrounds with vision</td>
+<td>Planner анализировал бренд, затем обязан был выбрать один из 15 background presets и объяснить выбор; адаптация помещалась в <code>kind</code>, <code>opacity</code>, <code>centerVignette</code></td>
+<td>Vision не добавляет креативности, если schema разрешает только выбрать и подкрутить preset</td>
+</tr>
+<tr>
+<td><code>7cf2f433</code></td>
+<td>Grounded creative pipeline</td>
+<td>Появился <code>VisualProgram</code>: run-local actors, stages, transformations и causal arc; <code>BackgroundConfig</code> был понижен до substrate-механики</td>
+<td>Исправление началось не с нового эффекта, а с переноса visual authorship из planner в creative direction</td>
+</tr>
+<tr>
+<td><code>2e157b6b</code>, <code>e3b4e79f</code></td>
+<td>Role-aware goals</td>
+<td>Маркетолог перестал неявно считаться режиссёром; ordered creator roles стали входом studio, а не ручным выбором визуала</td>
+<td>Роль пользователя определяет бизнес-задачу, но не обязана содержать готовый режиссёрский промпт</td>
+</tr>
+<tr>
+<td><code>41d1ca29</code></td>
+<td>Creative iteration and LLM media</td>
+<td>В репо вошли SYNTX SDK, skills и execution-loop foundations; гигантский diff частично создан generated catalog snapshots и зеркалами skills</td>
+<td>Размер коммита ничего не говорит о размере продуктового шага</td>
+</tr>
+<tr>
+<td><code>58d3e4f5</code></td>
+<td>Easy Mode V2 launch contracts</td>
+<td>Easy planner стал детерминированным и визуально нейтральным; browser больше не передаёт background/treatment; один launch создаёт один unattended run</td>
+<td>Иногда лучший способ улучшить planner состоит в том, чтобы отнять у него лишнюю власть</td>
+</tr>
+<tr>
+<td><code>d2743cab</code></td>
+<td><code>ллм агент</code></td>
+<td>Самый большой архитектурный pivot: accepted blueprint, model routing BC, polymorphic execution, typography direction, evidence manifests, revision и transition contracts</td>
+<td>Наименее информативное сообщение коммита спрятало самый важный поворот проекта</td>
+</tr>
+<tr>
+<td><code>3405a564</code></td>
+<td>Semantic transition A/B</td>
+<td>Переход стал отдельным оплачиваемым и проверяемым артефактом; semantic bridge сравнивается с FFmpeg xfade при одинаковых anchors</td>
+<td>Контрольная группа полезна не только исследователям: она не даёт назвать обычный dissolve «AI-режиссурой»</td>
+</tr>
+<tr>
+<td><code>75a916d1</code></td>
+<td>Typography recovery contracts</td>
+<td>Появился чистый recovery aggregate и bounded policy, но production всё ещё был V1</td>
+<td>Корректный aggregate не становится пользовательской фичей, пока путь до provider, MP4 и player не достижим</td>
+</tr>
+</tbody>
+</table></div>
+<p>Самая показательная дуга здесь: <code>acfc1484</code> не был наивной заглушкой. Это была
+аккуратно протестированная неверная архитектура. Она могла анализировать PNG,
+выбирать фон и писать rationale, но её выходной контракт не умел выразить
+«красно-зелёный брендовый шлейф, который ведёт сигнал через мир ролика».
+Улучшение prompt-а не могло пробить потолок TypeScript schema.</p>
+<h3 id="коммит-тест-и-продукт-говорят-о-разной-правде">Коммит, тест и продукт говорят о разной правде<a class="anchor" href="#коммит-тест-и-продукт-говорят-о-разной-правде" aria-label="Ссылка на раздел">#</a></h3>
+<p>Внутренний audit сессии <code>019f71a6-b933-74b0-9cf0-8ccd76cb6a75</code> разобрал
+красивую цифру <code>470 = 411 PASS + 59 RED</code>. Оказалось:</p>
+<ul>
+<li><code>255</code> и <code>161</code> были количеством Gherkin steps, а не завершённых scenarios;</li>
+<li>setup steps внутри сценария попадали в PASS, даже если acceptance step затем
+падал на <code>UNIMPLEMENTED_V2_CONTRACT</code>;</li>
+<li>55 RED были явными throws, ещё 4 проверяли наличие фраз в source, а не
+исполняемое поведение;</li>
+<li><code>check:all</code> был зелёным, потому что запускал static guards и TypeScript, но не
+<code>npm test</code> и не live E2E;</li>
+<li>хороший MP4 «ВсевМед» имел SHA-256 и POC evidence, но не имел W1 manifest,
+launch correlation, blueprint revisions и advancing-player proof.</li>
+</ul>
+<p>Это не означает, что тесты были бесполезны. Это означает, что ответ зависит от
+единицы измерения. Step может быть зелёным, scenario красным, commit корректным,
+production path недостижимым, а MP4 визуально хорошим, но не принадлежащим
+заявленному run.</p>
+<h2 id="диалог-который-компилировался-в-архитектуру">Диалог, который компилировался в архитектуру<a class="anchor" href="#диалог-который-компилировался-в-архитектуру" aria-label="Ссылка на раздел">#</a></h2>
+<p>Интересная часть сессии состоит не в том, что Codex «получал требования». Вход
+часто был разговорным, эмоциональным и намеренно неформальным. Работа агента
+заключалась в том, чтобы найти под ним устойчивый контракт.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Реплика или наблюдение</th>
+<th>Первая, неверная трактовка</th>
+<th>Во что это превратилось</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>«Базовый фон только механика; для каждого рилса нужен уникальный мир»</td>
+<td>Ещё один <code>background-adapt</code> поверх preset</td>
+<td><code>VisualProgram/v2</code>, где actor system, mechanic relationship и transformation arc принадлежат конкретному run</td>
+</tr>
+<tr>
+<td>«Не делай реестр фонариков и огурцов»</td>
+<td>Каталог тематических эффектов</td>
+<td>Grammar и invariants: примеры показывают уровень авторства, но не становятся production ids</td>
+</tr>
+<tr>
+<td>«Маркетолог не будет писать такой creative prompt»</td>
+<td>Улучшить текст системного prompt-а</td>
+<td>Marketer brief ограничивает факты и цель; creative studio сама пишет strategy, world, motion, typography и transition direction</td>
+</tr>
+<tr>
+<td>«Слишком много ролей в одном вызове»</td>
+<td>Просить видеомодель быть умнее</td>
+<td>Authoring разбит на frozen artifacts; provider получает уже спроектированный packet, а не должность режиссёра, типографа и монтажёра одновременно</td>
+</tr>
+<tr>
+<td>«Покажи LLM-переход и обычную склейку рядом»</td>
+<td>Улучшить FFmpeg montage</td>
+<td>Semantic transition direction плюс A/B manifest с xfade control</td>
+</tr>
+<tr>
+<td>«Типографика выглядит дефолтной»</td>
+<td>Усилить post-render readability gate</td>
+<td>Пятистадийный child: system design, scene design, font/layout compile, motion design, independent proof</td>
+</tr>
+<tr>
+<td>«Одна попытка, rerouting, другая модель, потом halt»</td>
+<td>Обычный provider retry</td>
+<td>Recovery policy с creative ordinals <code>0 -&gt; 1 -&gt; 2</code>, отдельными transport retries, requested/used model и terminal cause</td>
+</tr>
+<tr>
+<td>«Не гоняй весь граф заново»</td>
+<td>Кэшировать файлы</td>
+<td>LangGraph time travel: immutable checkpoint fork, <code>asNode</code>, affected suffix и reuse accepted assets</td>
+</tr>
+</tbody>
+</table></div>
+<p>Здесь человек оставался владельцем вкуса и product truth. Codex был владельцем
+перевода: он исследовал код и провайдеров, формализовал сущности, разводил
+bounded contexts, писал executable contracts, запускал POC и приглашал
+независимые review-сессии. Автономность проявилась не в отсутствии диалога, а в
+длине самостоятельно закрытой цепочки между замечанием и проверяемой системой.</p>
+<h2 id="пятнадцать-наблюдений-для-читателя">Пятнадцать наблюдений для читателя<a class="anchor" href="#пятнадцать-наблюдений-для-читателя" aria-label="Ссылка на раздел">#</a></h2>
+<ol>
+<li><strong>Schema может ограничивать воображение сильнее модели.</strong> Если выход содержит
+только <code>kind</code>, <code>opacity</code> и <code>centerVignette</code>, фраза «будь креативнее» является
+декоративной.</li>
+<li><strong>Vision способен улучшить неправильного владельца.</strong> Первый branding
+analyzer точнее распознавал бренд, но по-прежнему кормил preset picker.</li>
+<li><strong>Пример не обязан становиться feature id.</strong> Фонарики и огурцы полезны как
+тест на способность придумать мир, но опасны как элементы вечного registry.</li>
+<li><strong>Точный текст и визуальная семантика являются разными capability.</strong> Kling
+понимал медицинскую метафору, но провалил 5 из 5 русских фраз.</li>
+<li><strong>Видеомодели лучше исполняют уже принятое решение.</strong> Orchestrated POC снял с
+одного вызова роли стратега, режиссёра, типографа и монтажёра.</li>
+<li><strong>Контрольный xfade делает «креативный переход» фальсифицируемым.</strong> Можно
+посмотреть, добавил ли semantic bridge причинность или только больше шума.</li>
+<li><strong><code>submission-unknown</code> является финансовым состоянием.</strong> Слепой retry после
+потери ответа может создать второй оплаченный job.</li>
+<li><strong>Budget prompt не равен budget safety.</strong> Admission и provider attempt должны
+быть сохранены атомарно до POST.</li>
+<li><strong>У шрифта две независимые истины.</strong> <code>fontkit</code> доказывает наличие кириллицы в
+<code>cmap</code>; Playwright доказывает, что Chromium загрузил и использовал те же bytes.</li>
+<li><strong>Typography recovery не является «retry два раза».</strong> Вторая творческая
+попытка получает диагноз, третья обязана сменить модель, затем только halt.</li>
+<li><strong>Time travel является продуктовой функцией.</strong> Пользовательская команда
+«поправь финал» может переиспользовать принятые assets и оплатить только
+затронутый suffix.</li>
+<li><strong>Playable MP4 может быть ложным доказательством.</strong> Без manifest, SHA-256,
+revision и lineage легко открыть POC или старую версию и принять её за
+текущий product output.</li>
+<li><strong>Зелёный guard не обязан означать зелёный продукт.</strong> Static architecture,
+BDD step, scenario, live provider и player отвечают на разные вопросы.</li>
+<li><strong>Независимые агенты полезны именно конфликтом выводов.</strong> Domain reviewer
+может подтвердить aggregate, а integration reviewer доказать, что aggregate
+недостижим из production graph.</li>
+<li><strong>Человеческий taste gate нужен из-за коррелированных blind spots.</strong> Несколько
+critics могут одинаково не заметить пустой кадр, мелкий курсив или скучный
+визуальный мир; средний score не отменяет конкретный veto.</li>
+</ol>
 <h2 id="система-гейтов-оценок-и-личной-проверки">Система гейтов, оценок и личной проверки<a class="anchor" href="#система-гейтов-оценок-и-личной-проверки" aria-label="Ссылка на раздел">#</a></h2>
 <h3 id="главный-принцип-нода-не-является-судьёй-самой-себе">Главный принцип: нода не является судьёй самой себе<a class="anchor" href="#главный-принцип-нода-не-является-судьёй-самой-себе" aria-label="Ссылка на раздел">#</a></h3>
-<p>В проекте намеренно нет правила «eval node сказал PASS, значит reel готов». Любая нода может:</p>
-<ul><li>получить не тот artifact или старую revision;</li><li>проверить только первый и последний кадр, пропустив пустую середину;</li><li>оценить собственный авторский стиль слишком благосклонно;</li><li>усреднить критическую ошибку с высокими второстепенными scores;</li><li>упасть, вернуть fallback score или не получить vision input;</li><li>проверить файл, который отличается от MP4 в player;</li><li>подтвердить decode, но ничего не сказать о дизайне, copy или бренде.</li></ul>
-<p>Поэтому node output считается свидетельством с ограниченной областью применимости, а не истиной. Финальный verdict обязан доказать всю цепочку и ограничивается худшим применимым результатом.</p>
+<p>В проекте намеренно нет правила «eval node сказал PASS, значит reel готов».
+Любая нода может:</p>
+<ul>
+<li>получить не тот artifact или старую revision;</li>
+<li>проверить только первый и последний кадр, пропустив пустую середину;</li>
+<li>оценить собственный авторский стиль слишком благосклонно;</li>
+<li>усреднить критическую ошибку с высокими второстепенными scores;</li>
+<li>упасть, вернуть fallback score или не получить vision input;</li>
+<li>проверить файл, который отличается от MP4 в player;</li>
+<li>подтвердить decode, но ничего не сказать о дизайне, copy или бренде.</li>
+</ul>
+<p>Поэтому node output считается свидетельством с ограниченной областью
+применимости, а не истиной. Финальный verdict обязан доказать всю цепочку и
+ограничивается худшим применимым результатом.</p>
 <h3 id="живой-gate-registry">Живой gate registry<a class="anchor" href="#живой-gate-registry" aria-label="Ссылка на раздел">#</a></h3>
-<p>На момент этого снимка в <code>agents/eval/evaluators/gates/</code> найдено **38 <code>@register_gate</code> decorators в 37 Python-модулях**. Число не следует навсегда вшивать в статью: registry читается из текущего кода. Важнее его слои.</p>
-<div class="table-wrap"><table><thead><tr>
+<p>На момент этого снимка в
+<code>agents/eval/evaluators/gates/</code> найдено <strong>38 <code>@register_gate</code> decorators в
+37 Python-модулях</strong>. Число не следует навсегда вшивать в статью: registry
+читается из текущего кода. Важнее его слои.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
 <th>Слой</th>
 <th>Что проверяет</th>
 <th>Примеры текущих gates</th>
 <th>Что не может доказать один</th>
-</tr></thead><tbody>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td>Contract/build</td>
 <td>Код и композиции вообще исполнимы</td>
@@ -374,31 +667,229 @@ tbody tr:hover{background:var(--croc-soft)}
 <td><code>branding_finale</code>, acceptance evidence producers</td>
 <td>Самостоятельно объявить product acceptance</td>
 </tr>
-</tbody></table></div>
+</tbody>
+</table></div>
 <p>После render eval-граф:</p>
-<ol><li>получает runs из LangSmith;</li><li>выбирает применимые evaluators через registry;</li><li>исполняет metrics;</li><li>пишет feedback со stable key, manifest/hash и failure class.</li></ol>
-<p>При этом отчёт обязан различа…2801 tokens truncated…здаёт собственные actors и stage transformations;</p>
-<ul><li>palette и asset identity не заменяют причинную creative direction;</li><li>compiler принимает исполняемый visual program, а не prose пожелание.</li></ul>
-<p>Это важный материал для блога, потому что показывает и ошибку мышления, и переход к правильной абстракции.</p>
-<h4 id="3-от-браузерного-сервиса-к-воспроизводимому-sdk-и-poc">3. От браузерного сервиса к воспроизводимому SDK и POC<a class="anchor" href="#3-от-браузерного-сервиса-к-воспроизводимому-sdk-и-poc" aria-label="Ссылка на раздел">#</a></h4>
-<p>Codex исследовал SYNTX, создал локальный transport skill и SDK, добавил spend guard и выполнил поэтапные image/video experiments. После провала Kling он не ограничился советом «переписать prompt», а разделил обязанности:</p>
-<ul><li>orchestration заранее принимает решения режиссёра, монтажёра, типографа и brand compositor;</li><li>image/keyframe stages фиксируют состояния;</li><li>video model исполняет узкую трансформацию;</li><li>deterministic compositor владеет copy, где ошибка одной буквы означает reject.</li></ul>
-<p>Повторный POC улучшил exact copy с <code>0/5</code> до <code>5/5</code> и сохранил сильную сторону Kling: объектный мир и morphing.</p>
-<h4 id="4-от-переходы-тоже-делает-llm-к-контролируемому-эксперименту">4. От «переходы тоже делает LLM» к контролируемому эксперименту<a class="anchor" href="#4-от-переходы-тоже-делает-llm-к-контролируемому-эксперименту" aria-label="Ссылка на раздел">#</a></h4>
+<ol>
+<li>получает runs из LangSmith;</li>
+<li>выбирает применимые evaluators через registry;</li>
+<li>исполняет metrics;</li>
+<li>пишет feedback со stable key, manifest/hash и failure class.</li>
+</ol>
+<p>При этом отчёт обязан различать <code>executed</code>, <code>skipped</code>, <code>failed</code>,
+<code>cold-started</code> и <code>not applicable</code>. Отсутствие результата нельзя трактовать
+как ноль проблем.</p>
+<h3 id="verdict-algebra-жёсткие-veto-не-усредняются">Verdict algebra: жёсткие veto не усредняются<a class="anchor" href="#verdict-algebra-жёсткие-veto-не-усредняются" aria-label="Ссылка на раздел">#</a></h3>
+<p>Continuous scores нужны для сравнения вариантов, поиска regressions и model
+routing. Они не имеют права перекрывать следующие факты:</p>
+<ul>
+<li>unsupported или parasite claim;</li>
+<li>stale/missing evidence;</li>
+<li>отсутствующую сцену, actor или logo;</li>
+<li>неправильный, неполный или псевдотекст;</li>
+<li>blank frame или крупную необъяснимую пустоту;</li>
+<li>статичную сцену, где motion обязателен;</li>
+<li>сломанный seam или обрезанный финал;</li>
+<li>неверный executor identity;</li>
+<li>independent critic reject;</li>
+<li>player, у которого не продвигается <code>currentTime</code>;</li>
+<li>human/Codex dogfood reject.</li>
+</ul>
+<p>Это <strong>conjunctive acceptance</strong>: для PASS должны одновременно пройти все
+обязательные классы доказательств. Один hard veto делает общий результат
+<code>FAIL</code> или <code>HALT</code>, даже если средний VLM score высокий.</p>
+<p>Ошибка evaluator-а также не превращается в зелёный результат. Timeout, битый
+contact sheet, неподдерживаемый image input или неизвестная applicability
+означают <code>UNVERIFIED/HALT</code>, а не <code>PASS</code>. Именно поэтому ошибка stop-hook
+<code>gpt-5.3-codex-spark does not support image inputs</code> не могла служить
+визуальным одобрением исходного reel.</p>
+<h3 id="почему-critic-должен-быть-независимым">Почему critic должен быть независимым<a class="anchor" href="#почему-critic-должен-быть-независимым" aria-label="Ссылка на раздел">#</a></h3>
+<p>Dogfood выявил отдельный риск: author и critic одного семейства могут разделять
+одни и те же слепые зоны. В текущем acceptance contract:</p>
+<ul>
+<li>author создаёт creative artifact;</li>
+<li>deterministic gates проверяют измеримые инварианты;</li>
+<li>independent creative critic оценивает визуальный результат;</li>
+<li>acceptance assembler собирает evidence, но не принимает решение;</li>
+<li>parent workflow применяет hard vetoes;</li>
+<li>human/Codex review остаётся последней защитой от ложного PASS.</li>
+</ul>
+<p>То есть ни author, ни critic, ни LangSmith feedback не имеют единоличной власти
+назвать reel принятым.</p>
+<h3 id="что-я-проверяю-сам">Что я проверяю сам<a class="anchor" href="#что-я-проверяю-сам" aria-label="Ссылка на раздел">#</a></h3>
+<p>Ответственная автономность здесь означает не только запуск нод. После их
+ответов я сам смотрю текущие visual artifacts и пытаюсь опровергнуть PASS.</p>
+<h4 id="semantic-success">«ВсевМед»: semantic success не скрыл текстовый провал</h4>
+<p>В failure report есть отдельный раздел <code>Что я проверил сам</code>. Были открыты
+исходный MP4 и contact sheet, после чего required copy сравнивался с
+наблюдаемыми glyphs:</p>
+<ul>
+<li><code>ЖЕЛУДОК БЕСПОКОИТ?</code> превратился в псевдоанглийский текст;</li>
+<li>название диагностики было искажено;</li>
+<li>услуга отсутствовала;</li>
+<li><code>ВсевМед</code> превратился в <code>Veetovlod</code>;</li>
+<li>CTA и disclaimer были нечитаемы.</li>
+</ul>
+<p>Модель при этом хорошо поняла желудок, палитру, коралловый signal и semantic
+transformation. Я всё равно поставил <code>REJECT 0/5</code>, потому что сильная
+визуальная семантика не перекрывает exact-copy veto. После изменения
+orchestration повторный результат дал 5/5 copy и отдельный proof.</p>
+<h4 id="semantic-transition-contact-sheet">Semantic transition: проверялся не только красивый contact sheet</h4>
+<p>Для semantic/FFmpeg A/B были независимо проверены:</p>
+<ul>
+<li>SHA-256 обоих MP4;</li>
+<li>1080x1920 geometry, 24 fps и полный decode 144/144 frames;</li>
+<li>endpoint SSIM двумя механизмами;</li>
+<li>semantic и control contact sheets;</li>
+<li>canonical compositor commands и manifests;</li>
+<li>HTTP 200/206 delivery;</li>
+<li>реальный browser player: оба элемента получили <code>readyState=4</code>, начали
+воспроизведение и продвинулись примерно до 1.39 секунды;</li>
+<li>отсутствие browser console errors;</li>
+<li>повторный zero-provider replay, воспроизведший оба MP4 hash.</li>
+</ul>
+<p>Даже после этого verdict был ограничен формулировкой <code>PASS for boundary-transition capability; NOT FULL-SCENE OR PRODUCT ACCEPTANCE</code>.
+То есть я не расширил доказательство дальше его реального scope.</p>
+<h4 id="architecture-review">Architecture review: зелёные тесты не стали готовым продуктом</h4>
+<p>Typography recovery aggregate и множество contract tests уже были зелёными.
+Но отдельное review проверило reachability production path и оставило verdict
+<code>NOT PRODUCT-COMPLETE</code>: runtime всё ещё исполнял V1, subgraph не был смонтирован,
+<code>chainHash</code> не доходил до MP4/player, transition direction отсутствовал.</p>
+<p>Это тоже форма личной проверки: я не доверил статус тестам и спекам, а проверил,
+может ли живой граф реально исполнить обещанный путь.</p>
+<h3 id="цепочка-доказательств-одного-принятого-reel">Цепочка доказательств одного принятого reel<a class="anchor" href="#цепочка-доказательств-одного-принятого-reel" aria-label="Ссылка на раздел">#</a></h3>
+<p>Целевая проверка строится снизу вверх:</p>
+<ol>
+<li>exact marketer brief и approved factual sources;</li>
+<li>accepted blueprint/creative program;</li>
+<li>executor/profile/model identities и paid-attempt lineage;</li>
+<li>current <code>RenderEvidenceManifest/v1</code>;</li>
+<li>MP4 path и SHA-256;</li>
+<li>before/action/settled samples каждой сцены и transition;</li>
+<li>exact text, actors, motion, brand tail и seam proofs;</li>
+<li>deterministic media gates;</li>
+<li>independent critics;</li>
+<li>LangSmith feedback с тем же manifest/hash;</li>
+<li>product player, открывший тот же MP4 и продвинувший <code>currentTime</code>;</li>
+<li>human/Codex dogfood verdict.</li>
+</ol>
+<p>Если critic смотрел одни кадры, player открыл другой файл или хотя бы одна
+revision не совпадает, результат считается stale evidence, а не PASS.</p>
+<h3 id="что-уже-реально-а-что-ещё-является-target-contract">Что уже реально, а что ещё является target contract<a class="anchor" href="#что-уже-реально-а-что-ещё-является-target-contract" aria-label="Ссылка на раздел">#</a></h3>
+<p><strong>Уже доказано артефактами:</strong></p>
+<ul>
+<li>автоматический registry и eval feedback pipeline;</li>
+<li>deterministic и vision gate classes;</li>
+<li>ручной reject исходного 0/5 reel вопреки техническому success;</li>
+<li>личная проверка Kling MP4/contact sheet;</li>
+<li>hash/decode/SSIM/player/replay proof semantic transition A/B;</li>
+<li>architecture review, которое заблокировало ложную готовность.</li>
+</ul>
+<p><strong>Ещё не доказано end-to-end для нового Easy V2:</strong></p>
+<ul>
+<li>единый production <code>AcceptanceEvidenceManifest/v1</code> для Typography V3;</li>
+<li>recovery <code>chainHash</code> через execution -&gt; MP4 -&gt; player;</li>
+<li>полностью подключённый independent typography checker;</li>
+<li>живой recovery evaluator на production trace;</li>
+<li>один новый product MP4, прошедший всю цепочку без ручных допущений.</li>
+</ul>
+<p>Эта граница обязательна для статьи. Система оценки уже значительно глубже
+простого LLM judge, но её новый V3 контур нельзя описывать как полностью
+завершённый.</p>
+<h2 id="что-именно-было-автономным">Что именно было автономным<a class="anchor" href="#что-именно-было-автономным" aria-label="Ссылка на раздел">#</a></h2>
+<h3 id="рабочее-определение">Рабочее определение<a class="anchor" href="#рабочее-определение" aria-label="Ссылка на раздел">#</a></h3>
+<p>В этой истории автономность не означает, что Codex без участия человека угадал
+вкус и сразу сделал хороший reel. Факты показывают другое:</p>
+<ol>
+<li>Человек формулировал цель, вкус, ограничения и reject естественным языком.</li>
+<li>Codex самостоятельно искал фактический runtime mechanism в коде, trace,
+provider API, браузере и MP4.</li>
+<li>Codex переводил замечание в долгоживущий system owner: contract, bounded
+context, node/subgraph, skill, gate, test или artifact lineage.</li>
+<li>Codex запускал реализацию и проверку, в том числе платные provider calls в
+разрешённом бюджете.</li>
+<li>Codex сохранял уроки в specs и skills, чтобы следующий контекст не начинал с
+нуля.</li>
+<li>Codex мог выдать собственному результату <code>REJECT</code> и оставить release
+заблокированным.</li>
+</ol>
+<p>Это автономность исполнения и систематизации под человеческим product/design
+руководством. Формулировка «ИИ сам придумал и построил всё» была бы неточной.</p>
+<h3 id="пять-доказательных-примеров">Пять доказательных примеров<a class="anchor" href="#пять-доказательных-примеров" aria-label="Ссылка на раздел">#</a></h3>
+<h4 id="reject-root-cause">1. От визуального reject к root cause</h4>
+<p>Первый MP4 не был списан на «вкус». Codex связал видимый провал с конкретными
+механизмами:</p>
+<ul>
+<li>invalid MiniMax route <code>minimax/minimax-m2.5</code> дал <code>503 model_not_found</code>;</li>
+<li>отсутствие brand analysis не остановило визуальный выбор;</li>
+<li>fact-check нашёл неподтверждённые <code>40%</code>, но continue-anyway сохранил claim;</li>
+<li>critic, render и player не были привязаны к одной immutable revision.</li>
+</ul>
+<p>Системный результат: hard-veto factual policy, planner neutrality, acceptance
+manifest и требование чинить агента, а не один MP4.</p>
+<h4 id="visualprogram">2. От бытовых примеров к <code>VisualProgram</code></h4>
+<p>Пользователь объяснил желаемую способность примерами про небесные фонарики и
+звёзды-огурцы. Первая автономная интерпретация оказалась плохой: Codex предложил
+реестр таких motifs. После reject он сам сформулировал более общий invariant:</p>
+<ul>
+<li>background preset даёт affordance, а не тему;</li>
+<li>конкретный reel создаёт собственные actors и stage transformations;</li>
+<li>palette и asset identity не заменяют причинную creative direction;</li>
+<li>compiler принимает исполняемый visual program, а не prose пожелание.</li>
+</ul>
+<p>Это важный материал для блога, потому что показывает и ошибку мышления, и
+переход к правильной абстракции.</p>
+<h4 id="sdk-poc">3. От браузерного сервиса к воспроизводимому SDK и POC</h4>
+<p>Codex исследовал SYNTX, создал локальный transport skill и SDK, добавил spend
+guard и выполнил поэтапные image/video experiments. После провала Kling он не
+ограничился советом «переписать prompt», а разделил обязанности:</p>
+<ul>
+<li>orchestration заранее принимает решения режиссёра, монтажёра, типографа и
+brand compositor;</li>
+<li>image/keyframe stages фиксируют состояния;</li>
+<li>video model исполняет узкую трансформацию;</li>
+<li>deterministic compositor владеет copy, где ошибка одной буквы означает reject.</li>
+</ul>
+<p>Повторный POC улучшил exact copy с <code>0/5</code> до <code>5/5</code> и сохранил сильную сторону
+Kling: объектный мир и morphing.</p>
+<h4 id="llm">4. От «переходы тоже делает LLM» к контролируемому эксперименту</h4>
 <p>Codex не только сгенерировал semantic bridge, но и построил контроль:</p>
-<ul><li>одинаковые endpoint states;</li><li>один experimental variable: semantic bridge против FFmpeg xfade;</li><li>content-addressed manifests;</li><li>endpoint SSIM;</li><li>полный decode;</li><li>UI proof, что оба <code>&lt;video&gt;</code> реально начали воспроизведение;</li><li>zero-provider replay, повторивший оба MP4 hash.</li></ul>
+<ul>
+<li>одинаковые endpoint states;</li>
+<li>один experimental variable: semantic bridge против FFmpeg xfade;</li>
+<li>content-addressed manifests;</li>
+<li>endpoint SSIM;</li>
+<li>полный decode;</li>
+<li>UI proof, что оба <code>&lt;video&gt;</code> реально начали воспроизведение;</li>
+<li>zero-provider replay, повторивший оба MP4 hash.</li>
+</ul>
 <p>Это сильнейший пример автономной инженерной дисциплины в текущей истории.</p>
-<h4 id="5-от-типографика-дефолтная-к-recovery-state-machine">5. От «типографика дефолтная» к recovery state machine<a class="anchor" href="#5-от-типографика-дефолтная-к-recovery-state-machine" aria-label="Ссылка на раздел">#</a></h4>
-<p>Из одной design-жалобы были выведены отдельные роли и artifacts. Затем пользователь уточнил recovery policy обычной фразой: ещё одна попытка с rerouting, потом другая модель, потом halt. Codex распространил решение на:</p>
-<ul><li>ordinals <code>0/1/2</code>;</li><li>immutable attempt chain;</li><li>requested и actual model identity;</li><li>route-blocked/no-distinct-model halt;</li><li>budget admission до платного POST;</li><li>LangSmith analytics;</li><li>spec/BDD/skill parity.</li></ul>
-<p>Однако этот пример нужно завершать честным architecture-review: хорошая domain model ещё не равна подключённому production runtime.</p>
+<h4 id="recovery-state-machine">5. От «типографика дефолтная» к recovery state machine</h4>
+<p>Из одной design-жалобы были выведены отдельные роли и artifacts. Затем
+пользователь уточнил recovery policy обычной фразой: ещё одна попытка с
+rerouting, потом другая модель, потом halt. Codex распространил решение на:</p>
+<ul>
+<li>ordinals <code>0/1/2</code>;</li>
+<li>immutable attempt chain;</li>
+<li>requested и actual model identity;</li>
+<li>route-blocked/no-distinct-model halt;</li>
+<li>budget admission до платного POST;</li>
+<li>LangSmith analytics;</li>
+<li>spec/BDD/skill parity.</li>
+</ul>
+<p>Однако этот пример нужно завершать честным architecture-review: хорошая domain
+model ещё не равна подключённому production runtime.</p>
 <h2 id="где-автономность-дала-сбой">Где автономность дала сбой<a class="anchor" href="#где-автономность-дала-сбой" aria-label="Ссылка на раздел">#</a></h2>
-<div class="table-wrap"><table><thead><tr>
+<div class="table-wrap"><table>
+<thead>
+<tr>
 <th>Сбой</th>
 <th>Механизм</th>
 <th>Почему это важно</th>
 <th>Полученный системный урок</th>
-</tr></thead><tbody>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td>Aurora/Velvet повторялись</td>
 <td>Planner сам форсил визуальный preset и старый contract не выражал уникальный world</td>
@@ -447,46 +938,169 @@ tbody tr:hover{background:var(--croc-soft)}
 <td>Contract tests не доказывают production reachability</td>
 <td>Отдельный architecture review и status <code>NOT PRODUCT-COMPLETE</code></td>
 </tr>
-</tbody></table></div>
+</tbody>
+</table></div>
 <h2 id="измеримые-результаты">Измеримые результаты<a class="anchor" href="#измеримые-результаты" aria-label="Ссылка на раздел">#</a></h2>
 <h3 id="1-исходный-отрицательный-baseline">1. Исходный отрицательный baseline<a class="anchor" href="#1-исходный-отрицательный-baseline" aria-label="Ссылка на раздел">#</a></h3>
-<ul><li>файл: <code>reel-velvet-standard--velvet-standard--019f58475ca176f0.mp4</code>;</li><li>1080x1920, 30 fps, 39.833333 s, 17,977,331 bytes;</li><li>SHA-256: <code>800829f9fa9a94d6f0bc105a3a04b2ebc2a8ae6a63fa85cb6387cc58d4ef4cfe</code>;</li><li>human visual verdict: <code>0/5</code>;</li><li>transport/UI/render: работают;</li><li>brand/facts/visual acceptance: не работают.</li></ul>
-<p>Это идеальный opening для обновлённого поста: технический success оказался продуктовым failure.</p>
+<ul>
+<li>файл: <code>reel-velvet-standard--velvet-standard--019f58475ca176f0.mp4</code>;</li>
+<li>1080x1920, 30 fps, 39.833333 s, 17,977,331 bytes;</li>
+<li>SHA-256: <code>800829f9fa9a94d6f0bc105a3a04b2ebc2a8ae6a63fa85cb6387cc58d4ef4cfe</code>;</li>
+<li>human visual verdict: <code>0/5</code>;</li>
+<li>transport/UI/render: работают;</li>
+<li>brand/facts/visual acceptance: не работают.</li>
+</ul>
+<p>Это идеальный opening для обновлённого поста: технический success оказался
+продуктовым failure.</p>
 <h3 id="2-всевмед-неправильная-и-правильная-граница-модели">2. «ВсевМед»: неправильная и правильная граница модели<a class="anchor" href="#2-всевмед-неправильная-и-правильная-граница-модели" aria-label="Ссылка на раздел">#</a></h3>
 <p>AI-only T2V:</p>
-<ul><li>Kling 3.0, 720p;</li><li>exact Russian copy: <code>0/5</code>;</li><li>визуальная семантика и morphing: успешны;</li><li>verdict: <code>REJECT</code>.</li></ul>
+<ul>
+<li>Kling 3.0, 720p;</li>
+<li>exact Russian copy: <code>0/5</code>;</li>
+<li>визуальная семантика и morphing: успешны;</li>
+<li>verdict: <code>REJECT</code>.</li>
+</ul>
 <p>Orchestrated rerun:</p>
-<ul><li>2 endpoint images + 3 narrow keyframe transitions;</li><li>4/4 beats;</li><li>exact copy: <code>5/5</code> через deterministic FFmpeg layer;</li><li>точный <code>ВсевМед</code>, CTA и warning;</li><li>720x1280, 24 fps, 15.000 s, 4,026,713 bytes;</li><li>SHA-256: <code>ac2ad3ab8c8a8f991209503c621630d302dcbb0a6845f11fc642b7594cc1b851</code>;</li><li>report verdict: <code>PASS 94/100</code>;</li><li>React/Remotion не использовался.</li></ul>
+<ul>
+<li>2 endpoint images + 3 narrow keyframe transitions;</li>
+<li>4/4 beats;</li>
+<li>exact copy: <code>5/5</code> через deterministic FFmpeg layer;</li>
+<li>точный <code>ВсевМед</code>, CTA и warning;</li>
+<li>720x1280, 24 fps, 15.000 s, 4,026,713 bytes;</li>
+<li>SHA-256: <code>ac2ad3ab8c8a8f991209503c621630d302dcbb0a6845f11fc642b7594cc1b851</code>;</li>
+<li>report verdict: <code>PASS 94/100</code>;</li>
+<li>React/Remotion не использовался.</li>
+</ul>
 <p>Ограничение: это POC, а не доказательство production Easy Mode.</p>
 <h3 id="3-semantic-transition-против-ffmpeg">3. Semantic transition против FFmpeg<a class="anchor" href="#3-semantic-transition-против-ffmpeg" aria-label="Ссылка на раздел">#</a></h3>
-<ul><li>разрешённый budget: до 36 provider calls и <code>$5</code>;</li><li>использовано: 35 calls и <code>$2.5658936470588236</code>;</li><li>semantic arm: 1080x1920, 24 fps, 6 s, SHA-256 <code>52d675...f19c</code>;</li><li>control arm: 1080x1920, 24 fps, 6 s, SHA-256 <code>7b4d88...bca0</code>;</li><li>semantic transition: stomach mesh сжимается в optical portal и открывает procedure room;</li><li>control: обычный dissolve;</li><li>оба player-а получили <code>readyState=4</code>, начали воспроизведение и продвинулись примерно до 1.39 s;</li><li>повторный zero-provider replay воспроизвёл оба MP4 hash.</li></ul>
-<p>Ограничение: report прямо помечает результат как boundary capability, не как full-scene или product acceptance.</p>
+<ul>
+<li>разрешённый budget: до 36 provider calls и <code>$5</code>;</li>
+<li>использовано: 35 calls и <code>$2.5658936470588236</code>;</li>
+<li>semantic arm: 1080x1920, 24 fps, 6 s, SHA-256 <code>52d675...f19c</code>;</li>
+<li>control arm: 1080x1920, 24 fps, 6 s, SHA-256 <code>7b4d88...bca0</code>;</li>
+<li>semantic transition: stomach mesh сжимается в optical portal и открывает
+procedure room;</li>
+<li>control: обычный dissolve;</li>
+<li>оба player-а получили <code>readyState=4</code>, начали воспроизведение и продвинулись
+примерно до 1.39 s;</li>
+<li>повторный zero-provider replay воспроизвёл оба MP4 hash.</li>
+</ul>
+<p>Ограничение: report прямо помечает результат как boundary capability, не как
+full-scene или product acceptance.</p>
 <h3 id="4-что-находится-в-main">4. Что находится в <code>main</code><a class="anchor" href="#4-что-находится-в-main" aria-label="Ссылка на раздел">#</a></h3>
 <p>Ключевые опубликованные вехи:</p>
-<ul><li><code>acfc1484</code> - branded background planning with vision;</li><li><code>7cf2f433</code> - checkpoint-grounded creative pipeline;</li><li><code>e3b4e79f</code> - ordered creator roles;</li><li><code>41d1ca29</code> - creative iteration и LLM-media skills/runtime foundations;</li><li><code>58d3e4f5</code> - Easy Mode V2 launch contracts;</li><li><code>3405a564</code> - semantic transition A/B proof;</li><li><code>75a916d1</code> - typography recovery contracts.</li></ul>
-<p>Количество изменённых строк в крупных commits не следует использовать как метрику качества: часть объёма относится к зеркалам skills, references и generated CARL indexes.</p>
+<ul>
+<li><code>acfc1484</code> - branded background planning with vision;</li>
+<li><code>7cf2f433</code> - checkpoint-grounded creative pipeline;</li>
+<li><code>e3b4e79f</code> - ordered creator roles;</li>
+<li><code>41d1ca29</code> - creative iteration и LLM-media skills/runtime foundations;</li>
+<li><code>58d3e4f5</code> - Easy Mode V2 launch contracts;</li>
+<li><code>d2743cab</code> - model routing, accepted blueprint, polymorphic execution,
+evidence, revision и typography/transition contracts;</li>
+<li><code>3405a564</code> - semantic transition A/B proof;</li>
+<li><code>a184e5e3</code> - Typography V3 и semantic-transition design package;</li>
+<li><code>75a916d1</code> - typography recovery contracts.</li>
+</ul>
+<p>Количество изменённых строк в крупных commits не следует использовать как
+метрику качества: часть объёма относится к зеркалам skills, references и
+generated CARL indexes.</p>
 <h2 id="текущий-честный-статус">Текущий честный статус<a class="anchor" href="#текущий-честный-статус" aria-label="Ссылка на раздел">#</a></h2>
-<p>Публичный <code>main</code> и текущий architecture review не позволяют написать «новая фича готова». На зафиксированном review остаются семь P1 gaps:</p>
-<ol><li>Production boundary исполняет <code>ExecuteReelCommandV1</code>; D-T5 runtime недостижим.</li><li>Recovery admission и provider attempt не фиксируются атомарно.</li><li>Пятистадийная typography studio и независимый checker не смонтированы в production graph.</li><li>Typography revision time travel не имеет исполняемого child checkpoint path.</li><li>Recovery IDs есть, но живой evaluator/trace hierarchy не завершён.</li><li><code>chainHash</code> не связан сквозь execution, acceptance, MP4 и player.</li><li>Semantic transition executor не предваряется отдельным authored direction phase в production.</li></ol>
-<p>После review начат следующий implementation increment. В dirty worktree уже видны V3 contracts, admission, evaluator, font resolution, transition direction, revision routing и lineage work, но на момент этого отчёта они не прошли полный handover и не опубликованы. В статье их можно называть только «текущей работой».</p>
+<p>Здесь важна временная шкала. Architecture review зафиксировал семь P1 gaps на
+<code>main</code>: V1 execution boundary, неатомарный paid admission, отсутствующий
+typography child, неисполняемый time travel, неполную recovery observability,
+разорванный <code>chainHash</code> и отсутствие transition-direction author.</p>
+<p>После этого review начат отдельный no-spend implementation increment. На
+текущем dirty snapshot в коде уже присутствуют:</p>
+<ol>
+<li>пятиузловой Typography V3 child с явными owners:
+<code>system-design -&gt; scene-design -&gt; font-layout-compile -&gt; motion-design -&gt; proof-gate</code>;</li>
+<li>реальные font adapters: <code>fontkit</code> для <code>cmap</code>/metrics и Playwright для
+browser load/reference proof;</li>
+<li>compound admission, который замораживает recovery и provider attempt до
+платного POST;</li>
+<li>additive V3 execution и bounded distinct-model recovery;</li>
+<li>отдельный semantic transition author и typography boundary packet;</li>
+<li>child-checkpoint revision routing;</li>
+<li>recovery evaluator и lineage через player, release, acceptance, completion
+и revision-ready artifacts.</li>
+</ol>
+<p>Это закрывает старые P1 findings как repository implementation, но не превращает
+их в production acceptance. <code>HEAD = origin/main = 75a916d1</code>; текущие 125 путей
+не закоммичены. После этих изменений не запускались fresh provider generation,
+полный semantic/control MP4 pair, live recovery feedback, selective revision и
+реальный advancing player. Кроме того, <code>keyframe-executor</code> пока не имеет
+разрешённого promoted generation route, а ordinary one-image scene motion
+остаётся отклонённым из-за silhouette/shape-identity drift.</p>
+<p>Поэтому точная формулировка для статьи: <strong>старые P1 gaps закрываются в текущем
+коде, но P2/W9 live proof и публикация ещё открыты</strong>. Исторический review нельзя
+выдавать за текущий diff, а текущий diff нельзя выдавать за принятый MP4.</p>
 <h2 id="что-интересно-написать-в-блоге">Что интересно написать в блоге<a class="anchor" href="#что-интересно-написать-в-блоге" aria-label="Ссылка на раздел">#</a></h2>
 <h3 id="рекомендуемый-угол">Рекомендуемый угол<a class="anchor" href="#рекомендуемый-угол" aria-label="Ссылка на раздел">#</a></h3>
 <p><strong>«706 вызовов, 0 из 5 кадров и один хороший POC: как dogfood научил LangGraph-агента быть студией, а не picker-ом шаблонов»</strong></p>
 <p>Почему это лучший вариант:</p>
-<ul><li>есть конфликт и измеримый провал в первой сцене;</li><li>есть техническая глубина без очередного туториала;</li><li>видно реальное сотрудничество человека и Codex;</li><li>автономность показана действиями и артефактами;</li><li>есть два положительных визуальных результата;</li><li>финал остаётся честным: архитектура выросла, production ещё не закрыт.</li></ul>
+<ul>
+<li>есть конфликт и измеримый провал в первой сцене;</li>
+<li>есть техническая глубина без очередного туториала;</li>
+<li>видно реальное сотрудничество человека и Codex;</li>
+<li>автономность показана действиями и артефактами;</li>
+<li>есть два положительных визуальных результата;</li>
+<li>финал остаётся честным: архитектура выросла, production ещё не закрыт.</li>
+</ul>
 <h3 id="ещё-три-возможных-угла">Ещё три возможных угла<a class="anchor" href="#ещё-три-возможных-угла" aria-label="Ссылка на раздел">#</a></h3>
-<ol><li><strong>«Почему рабочий MP4 оказался провалом»</strong>: про разницу transport success, visual acceptance и product completion.</li><li><strong>«Одна фраза маркетолога -&gt; пять агентов типографики»</strong>: про перевод вкуса и естественного языка в LangGraph contracts.</li><li><strong>«Видеомодель не должна быть режиссёром, монтажёром и типографом сразу»</strong>: история AI-only <code>0/5</code> и orchestrated <code>5/5</code>.</li></ol>
+<ol>
+<li><strong>«Почему рабочий MP4 оказался провалом»</strong>: про разницу transport success,
+visual acceptance и product completion.</li>
+<li><strong>«Одна фраза маркетолога -&gt; пять агентов типографики»</strong>: про перевод вкуса
+и естественного языка в LangGraph contracts.</li>
+<li><strong>«Видеомодель не должна быть режиссёром, монтажёром и типографом сразу»</strong>:
+история AI-only <code>0/5</code> и orchestrated <code>5/5</code>.</li>
+</ol>
 <h3 id="предлагаемая-структура-обновлённого-поста">Предлагаемая структура обновлённого поста<a class="anchor" href="#предлагаемая-структура-обновлённого-поста" aria-label="Ссылка на раздел">#</a></h3>
-<ol><li>Хук: MP4 открылся, но 0 из 5 кадров прошли проверку.</li><li>Что умела первая версия: граф, checkpoints, HITL, LangSmith, eval.</li><li>Почему инфраструктурно правильный агент делал безвкусные ролики.</li><li>Как пользовательская формулировка «базовый фон не шаблон» стала <code>VisualProgram</code>.</li><li>Неудача с реестром фонариков и почему она полезна.</li><li>706 вызовов: цена автономности без budget admission.</li><li>SYNTX и «ВсевМед»: один перегруженный вызов против orchestrated pipeline.</li><li>Почему 38 gates всё равно не заменяют личный просмотр.</li><li>Semantic transition A/B против FFmpeg.</li><li>Типографика как отдельная студия и bounded recovery.</li><li>Что реально автономно сделал Codex.</li><li>Где Codex ошибался и почему человеческий taste gate остаётся обязательным.</li><li>Текущий release blocker: почему хороший spec ещё не production.</li></ol>
+<ol>
+<li>Хук: MP4 открылся, но 0 из 5 кадров прошли проверку.</li>
+<li>Что умела первая версия: граф, checkpoints, HITL, LangSmith, eval.</li>
+<li>Почему инфраструктурно правильный агент делал безвкусные ролики.</li>
+<li>Почему первый vision-aware background planner был хорошо протестированной
+неверной архитектурой.</li>
+<li>Как пользовательская формулировка «базовый фон не шаблон» стала
+<code>VisualProgram</code>.</li>
+<li>Неудача с реестром фонариков и почему пример нельзя превращать в registry.</li>
+<li>Как <code>411 PASS</code> оказались зелёными steps внутри красных scenarios.</li>
+<li>706 вызовов: цена автономности без budget admission.</li>
+<li>SYNTX и «ВсевМед»: один перегруженный вызов против orchestrated pipeline.</li>
+<li>Почему 38 gates всё равно не заменяют личный просмотр.</li>
+<li>Semantic transition A/B против FFmpeg.</li>
+<li>Типографика как отдельная студия и bounded recovery.</li>
+<li>Что реально автономно сделал Codex.</li>
+<li>Где Codex ошибался и почему человеческий taste gate остаётся обязательным.</li>
+<li>Четыре уровня правды: spec, repository implementation, live run и принятый
+hash-bound artifact.</li>
+</ol>
 <h2 id="предлагаемый-новый-tl-dr">Предлагаемый новый TL;DR<a class="anchor" href="#предлагаемый-новый-tl-dr" aria-label="Ссылка на раздел">#</a></h2>
-<blockquote>Я начинал с LangGraph-конвейера, который уверенно проходил transport, HITL, fact-check, Remotion render и LangSmith tracing. Потом реальный MP4 открылся в UI и получил 0/5 по визуальной проверке. За неделю dogfood мы превратили «сделай красиво сам» в отдельные контракты creative direction, visual world, model routing, LLM-media execution, semantic transitions, typography и hash-bound acceptance. Codex сам исследовал runtime, API и видео, писал specs, skills, SDK и тесты, запускал ограниченные paid experiments и блокировал свои ложные PASS. Ноды и LangSmith дают evidence, но итог я перепроверяю по текущим кадрам, hash-bound MP4 и реальному player; hard veto нельзя перекрыть средним score. Уже есть рабочий 15-секундный orchestrated POC и воспроизводимый semantic-transition A/B, но новый production Easy ещё честно не закрыт.</blockquote>
+<blockquote>
+<p>Я начинал с LangGraph-конвейера, который уверенно проходил transport, HITL,
+fact-check, Remotion render и LangSmith tracing. Потом реальный MP4 открылся в
+UI и получил 0/5 по визуальной проверке. За неделю dogfood мы превратили
+«сделай красиво сам» в отдельные контракты creative direction, visual world,
+model routing, LLM-media execution, semantic transitions, typography и
+hash-bound acceptance. Codex сам исследовал runtime, API и видео, писал specs,
+skills, SDK и тесты, запускал ограниченные paid experiments и блокировал свои
+ложные PASS. Ноды и LangSmith дают evidence, но итог я перепроверяю по текущим
+кадрам, hash-bound MP4 и реальному player; hard veto нельзя перекрыть средним
+score. Уже есть рабочий 15-секундный orchestrated POC и воспроизводимый
+semantic-transition A/B, но новый production Easy ещё честно не закрыт.</p>
+</blockquote>
 <h2 id="карта-утверждений-и-доказательств">Карта утверждений и доказательств<a class="anchor" href="#карта-утверждений-и-доказательств" aria-label="Ссылка на раздел">#</a></h2>
-<div class="table-wrap"><table><thead><tr>
+<div class="table-wrap"><table>
+<thead>
+<tr>
 <th>Потенциальное утверждение</th>
 <th>Уровень доказательства</th>
 <th>Можно публиковать?</th>
 <th>Источник</th>
-</tr></thead><tbody>
+</tr>
+</thead>
+<tbody>
 <tr>
 <td>Первый MP4 существовал, проигрывался и получил 0/5</td>
 <td>A: MP4 + SHA-256 + dogfood report + turn</td>
@@ -536,38 +1150,105 @@ tbody tr:hover{background:var(--croc-soft)}
 <td>W6 report lines 7-27</td>
 </tr>
 <tr>
+<td><code>411 PASS</code> означало 411 принятых сценариев</td>
+<td>Опровергнуто audit-сессией: считались Gherkin steps, включая setup красных scenarios</td>
+<td>Нет</td>
+<td>Thread <code>019f71a6-b933-74b0-9cf0-8ccd76cb6a75</code>; feature test RED guards</td>
+</tr>
+<tr>
+<td><code>check:all GREEN</code> доказал live E2E</td>
+<td>Опровергнуто <code>package.json</code>: gate не включал <code>npm test</code> и live E2E</td>
+<td>Нет</td>
+<td>Audit thread; <code>package.json</code> scripts</td>
+</tr>
+<tr>
 <td>Codex автономно построил всю систему</td>
 <td>Неверное упрощение</td>
 <td>Нет</td>
 <td>Человек постоянно задавал taste/product direction и принимал решения</td>
 </tr>
 <tr>
-<td>Typography V3 готов в production</td>
-<td>Опровергнуто architecture review</td>
+<td>Typography V3 P1 смонтирован</td>
+<td>D: текущий dirty code + repository tests, без commit/live run</td>
+<td>Только как «в работе»</td>
+<td><code>pipeline/typography-v3-subgraph.ts:42-58</code>; <code>IMPLEMENTATION_PLAN.md:3-36</code></td>
+</tr>
+<tr>
+<td>Typography V3 принят в production</td>
+<td>Не доказано: нет fresh provider/MP4/LangSmith/player chain после изменений</td>
 <td>Нет</td>
-<td><code>ARCH-REVIEW-2026-07-19.md:10-14</code></td>
+<td><code>IMPLEMENTATION_PLAN.md:24-36</code></td>
 </tr>
 <tr>
 <td>Новый Easy V2 product-complete</td>
-<td>Опровергнуто текущим review</td>
+<td>Не доказано текущим live evidence</td>
 <td>Нет</td>
-<td>P1-1..P1-7</td>
+<td>P2/W9 remain open</td>
 </tr>
-</tbody></table></div>
+</tbody>
+</table></div>
 <h2 id="что-нельзя-потерять-при-написании">Что нельзя потерять при написании<a class="anchor" href="#что-нельзя-потерять-при-написании" aria-label="Ссылка на раздел">#</a></h2>
-<ol><li>Не превращать историю в рекламу «ИИ всё сделал сам». Самое интересное здесь именно сотрудничество: человек давал вкус и product truth, Codex превращал это в систему и проверяемые изменения.</li><li>Не скрывать неудачные трактовки. Реестр фонариков и AI-only typography делают последующую архитектуру убедительнее.</li><li>Не смешивать POC с production. У каждого результата должен быть scope label.</li><li>Не использовать test count или commit size как доказательство качества.</li><li>Не публиковать session credentials, JWT, локальные секреты или account data.</li><li>Не публиковать цены и model availability без свежей проверки: supplier data быстро меняется.</li><li>Не показывать MP4 без manifest/hash/lineage подписи, иначе можно повторить историю со stale artifact.</li><li>Оставить старые LangGraph/LangSmith уроки как фундамент, но сократить generic tutorial часть ради failure-driven product narrative.</li></ol>
+<ol>
+<li>Не превращать историю в рекламу «ИИ всё сделал сам». Самое интересное здесь
+именно сотрудничество: человек давал вкус и product truth, Codex превращал
+это в систему и проверяемые изменения.</li>
+<li>Не скрывать неудачные трактовки. Реестр фонариков и AI-only typography делают
+последующую архитектуру убедительнее.</li>
+<li>Не смешивать POC с production. У каждого результата должен быть scope label.</li>
+<li>Не использовать test count или commit size как доказательство качества.</li>
+<li>Не публиковать session credentials, JWT, локальные секреты или account data.</li>
+<li>Не публиковать цены и model availability без свежей проверки: supplier data
+быстро меняется.</li>
+<li>Не показывать MP4 без manifest/hash/lineage подписи, иначе можно повторить
+историю со stale artifact.</li>
+<li>Оставить старые LangGraph/LangSmith уроки как фундамент, но сократить generic
+tutorial часть ради failure-driven product narrative.</li>
+</ol>
 <h2 id="источники">Источники<a class="anchor" href="#источники" aria-label="Ссылка на раздел">#</a></h2>
 <h3 id="публичный-материал">Публичный материал<a class="anchor" href="#публичный-материал" aria-label="Ссылка на раздел">#</a></h3>
-<ul><li><a href="https://blog.aipomogator.ru/p/1029e4c8-da9a-4c37-bf32-f1999745a0b1/" target="_blank" rel="noreferrer">Старый пост</a>, страница сообщает дату 19 июля 2026 и 12 минут чтения.</li></ul>
+<ul>
+<li><a href="https://blog.aipomogator.ru/p/1029e4c8-da9a-4c37-bf32-f1999745a0b1/" target="_blank" rel="noreferrer">Старый пост</a>, страница сообщает дату 19 июля 2026 и 12 минут чтения.</li>
+</ul>
 <h3 id="codex">Codex<a class="anchor" href="#codex" aria-label="Ссылка на раздел">#</a></h3>
-<ul><li>Thread: <code>019f669b-07e1-7983-9d56-232119836a7c</code>.</li><li>Ключевые turn ids приведены в таймлайне.</li></ul>
+<ul>
+<li>Thread: <code>019f669b-07e1-7983-9d56-232119836a7c</code>.</li>
+<li>Ключевые turn ids приведены в таймлайне.</li>
+<li>Artifact-lineage audit: <code>019f71a6-b933-74b0-9cf0-8ccd76cb6a75</code>.</li>
+<li>Creative-agent contract review: <code>019f71a6-926e-73c0-bedb-4d16f38902d1</code>.</li>
+<li>Easy V2 integration review: <code>019f6fec-76cf-71e3-9d89-b260ee9b9669</code>.</li>
+<li>W2 BDD ownership audit: <code>019f71c1-29a3-7021-a1e4-7183ca9bf5d5</code>.</li>
+<li>W2 to W3 handoff: <code>019f71d4-42f8-7ca2-9007-236d74fa9ea8</code>.</li>
+<li>W3 compiler dispatch: <code>019f71e7-a465-7f91-b7b6-fb13b51b4d8b</code>.</li>
+<li>Typography recovery research: <code>019f78d5-982d-7471-8307-3ee5301992cd</code>.</li>
+</ul>
 <h3 id="репозиторий">Репозиторий<a class="anchor" href="#репозиторий" aria-label="Ссылка на раздел">#</a></h3>
-<ul><li><a href="../../.specs/creative-direction/DOGFOOD_REVIEW.md">Dogfood review</a></li><li><a href="../../.specs/creative-direction/IMPLEMENTATION_PLAN.md">Creative direction implementation plan</a></li><li><a href="#">Kling text failure and rerun</a></li><li><a href="#">LLM-media production pivot</a></li><li><a href="#">Semantic transition dogfood</a></li><li><a href="../ARCH-REVIEW-2026-07-19.md">Architecture review</a></li></ul>
+<ul>
+<li><a href="../../.specs/creative-direction/DOGFOOD_REVIEW.md">Dogfood review</a></li>
+<li><a href="../../.specs/creative-direction/IMPLEMENTATION_PLAN.md">Creative direction implementation plan</a></li>
+<li><a href="2026-07-17-vsevmed-kling3-text-failure-analysis.md">Kling text failure and rerun</a></li>
+<li><a href="2026-07-17-analysis-llm-media-reel-production-pivot.md">LLM-media production pivot</a></li>
+<li><a href="2026-07-18-w6-v3-transition-dogfood.md">Semantic transition dogfood</a></li>
+<li><a href="../ARCH-REVIEW-2026-07-19.md">Architecture review</a></li>
+</ul>
 <h2 id="редакторский-verdict">Редакторский verdict<a class="anchor" href="#редакторский-verdict" aria-label="Ссылка на раздел">#</a></h2>
-<p>Старый пост лучше не «освежать» несколькими абзацами. Его стоит сохранить как фундамент про LangGraph/LangSmith и написать существенное продолжение или пересобранную вторую редакцию с новым центром тяжести.</p>
-<p>Рекомендуемый формат: <strong>история развития через четыре реальные проверки</strong>:</p>
-<ol><li><code>0/5</code> accepted frames;</li><li><code>706</code> calls и cost incident;</li><li><code>0/5 -&gt; 5/5</code> на «ВсевМед»;</li><li>semantic transition против deterministic control.</li></ol>
-<p>Между ними раскрывается главный результат: пользователь описывал желаемое поведение обычными словами, Codex самостоятельно материализовал его в specs, DDD boundaries, LangGraph roles, SDK, skills, budgets, evaluators и artifacts. Но именно human dogfood не позволил автономности выдать техническую активность за хороший продукт.</p></article>
+<p>Старый пост лучше не «освежать» несколькими абзацами. Его стоит сохранить как
+фундамент про LangGraph/LangSmith и написать существенное продолжение или
+пересобранную вторую редакцию с новым центром тяжести.</p>
+<p>Рекомендуемый формат: <strong>история развития через пять реальных проверок</strong>:</p>
+<ol>
+<li><code>0/5</code> accepted frames;</li>
+<li>хорошо протестированный preset picker вместо creative studio;</li>
+<li><code>411 PASS</code>, которые не означали 411 принятых scenarios;</li>
+<li><code>706</code> calls и cost incident;</li>
+<li><code>0/5 -&gt; 5/5</code> на «ВсевМед» плюс semantic transition против deterministic
+control.</li>
+</ol>
+<p>Между ними раскрывается главный результат: пользователь описывал желаемое
+поведение обычными словами, Codex самостоятельно материализовал его в specs,
+DDD boundaries, LangGraph roles, SDK, skills, budgets, evaluators и artifacts.
+Но именно human dogfood не позволил автономности выдать техническую активность
+за хороший продукт.</p>
+</article>
     <div class="footer">presentation-reels · evidence snapshot · 2026-07-19</div>
   </main>
 </div>
